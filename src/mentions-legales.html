@@ -1,0 +1,76 @@
+---
+layout: base.html
+permalink: mentions-legales.html
+titre: Mentions légales et accessibilité
+description: "Mentions légales, données personnelles et déclaration d'accessibilité du site Les Paniers du Coin."
+---
+
+<section class="relative overflow-hidden bg-nuit py-12 text-creme">
+  {% include "roue.html" %}
+  <div class="relative mx-auto max-w-site px-6">
+    <h1 class="text-page">
+      Mentions légales
+      <span class="text-citron">&amp; accessibilité</span>
+    </h1>
+    <p class="mt-4 text-brume">Dernière mise à jour : [DATE]</p>
+  </div>
+</section>
+
+<div class="mx-auto grid max-w-site items-start gap-10 px-6 py-12 lg:grid-cols-4">
+  <nav
+    aria-label="Sommaire"
+    class="flex flex-col gap-1 rounded-carte border border-ligne bg-carte p-5 font-semibold"
+  >
+    <a href="#editeur" class="rounded-champ px-3 py-2 hover:bg-sauge">Éditeur du site</a>
+    <a href="#hebergement" class="rounded-champ px-3 py-2 hover:bg-sauge">Hébergement</a>
+    <a href="#donnees" class="rounded-champ px-3 py-2 hover:bg-sauge">Données personnelles</a>
+    <a href="#accessibilite" class="rounded-champ px-3 py-2 hover:bg-sauge">Accessibilité</a>
+  </nav>
+
+  <div class="flex flex-col gap-10 lg:col-span-3">
+    <section id="editeur">
+      <h2 class="text-bloc">Éditeur du site</h2>
+      <p class="mt-3">
+        Association Les Paniers du Coin, loi 1901. Siège : [ADRESSE]. Directeur de la publication :
+        [FONCTION] de l'association. Contact : [E-MAIL].
+      </p>
+    </section>
+    <section id="hebergement">
+      <h2 class="text-bloc">Hébergement</h2>
+      <p class="mt-3">Site hébergé par [HÉBERGEUR], [ADRESSE DE L'HÉBERGEUR].</p>
+    </section>
+    <section id="donnees">
+      <h2 class="text-bloc">Données personnelles</h2>
+      <p class="mt-3">
+        Les informations du formulaire d'adhésion servent uniquement à la gestion des contrats.
+        Elles ne sont ni vendues ni cédées. Vous pouvez demander leur consultation ou leur
+        suppression à [E-MAIL].
+      </p>
+    </section>
+    <section id="accessibilite" class="rounded-carte border border-ligne bg-carte p-7">
+      <h2 class="text-bloc">Déclaration d'accessibilité</h2>
+      <div class="mt-5 rounded-carte bg-nuit p-5 text-creme">
+        <p class="font-titre text-chiffre leading-tight font-bold text-citron">[XX] %</p>
+        <p class="mt-2">
+          Taux de conformité aux critères WCAG 2.2 niveau AA. Le site est
+          <strong>[partiellement conforme].</strong>
+        </p>
+      </div>
+      <h3 class="mt-6 text-titre">Contenus non accessibles</h3>
+      <ul class="mt-2 list-disc pl-5">
+        <li>[Défaut restant identifié lors de l'audit]</li>
+        <li>[Défaut restant identifié lors de l'audit]</li>
+      </ul>
+      <h3 class="mt-6 text-titre">Établissement de cette déclaration</h3>
+      <p class="mt-2">
+        Audit réalisé le [DATE] avec Lighthouse, axe DevTools, le validateur W3C, la navigation au
+        clavier et le lecteur d'écran NVDA.
+      </p>
+      <h3 class="mt-6 text-titre">Retour d'information et recours</h3>
+      <p class="mt-2">
+        Un contenu vous est inaccessible ? Écrivez-nous à [E-MAIL] : nous vous le transmettrons sous
+        une autre forme. Sans réponse satisfaisante, vous pouvez saisir le Défenseur des droits.
+      </p>
+    </section>
+  </div>
+</div>
