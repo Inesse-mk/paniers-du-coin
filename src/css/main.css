@@ -1,0 +1,174 @@
+@import "tailwindcss" source("../");
+
+/* ==========================================================
+   1. LES TOKENS : toute la charte du site est ici.
+   Chaque token crée ses classes Tailwind :
+   --color-foret     ->  bg-foret, text-foret, border-foret
+   --text-section    ->  text-section
+   --radius-carte    ->  rounded-carte
+   ========================================================== */
+@theme {
+  /* On supprime les couleurs, tailles, rayons et ombres par défaut */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Couleurs de la marque : les mêmes dans les deux thèmes */
+  --color-nuit: #1f3d26;
+  --color-foret: #2d5c38;
+  --color-citron: #d7f25c;
+  --color-citron-vif: #c5e23f;
+  --color-terre: #a5501e;
+  --color-orange: #e27a3f;
+  --color-creme: #f5f4ef;
+  --color-brume: #e3ead8;
+  --color-noir: #1e271e;
+
+  /* Couleurs de l'interface : elles changent dans le thème sombre */
+  --color-fond: #f5f4ef;
+  --color-carte: #ffffff;
+  --color-sable: #eee9de;
+  --color-sauge: #dbe4cb;
+  --color-encre: #1e271e;
+  --color-gris: #50574d;
+  --color-ligne: #e0ddd1;
+  --color-champ: #85826f;
+  --color-lien: #2d5c38;
+  --color-accent: #a5501e;
+  --color-erreur: #a8321a;
+
+  /* Polices */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-titre: "Bricolage Grotesque", sans-serif;
+
+  /* Tailles de texte, de la plus petite à la plus grande */
+  --text-petit: 0.875rem;
+  --text-corps: 1rem;
+  --text-intro: 1.125rem;
+  --text-titre: 1.3125rem;
+  --text-bloc: 1.75rem;
+  --text-section: 2rem;
+  --text-chiffre: 3rem;
+  --text-page: clamp(2.375rem, 6vw, 3.875rem);
+  --text-geant: clamp(2.75rem, 5.6vw, 4.5rem);
+
+  /* Espacements : p-1 = 0.25rem, p-4 = 1rem... et py-section entre les blocs */
+  --spacing: 0.25rem;
+  --spacing-section: 4.5rem;
+
+  /* Largeurs maximales : max-w-site, max-w-texte */
+  --container-site: 76.75rem;
+  --container-texte: 50rem;
+
+  /* Rayons, ombre et durée */
+  --radius-champ: 0.75rem;
+  --radius-carte: 1.375rem;
+  --shadow-fiche: 0 1.25rem 2.75rem rgb(12 26 16 / 0.4);
+  --default-transition-duration: 200ms;
+}
+
+/* ==========================================================
+   2. LE THÈME SOMBRE : on change la valeur des tokens, c'est tout.
+   js/theme.js pose data-theme="dark" sur la balise <html>.
+   "screen" : à l'impression, on garde toujours les couleurs claires.
+   ========================================================== */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-fond: #141b15;
+    --color-carte: #1e2820;
+    --color-sable: #1a211a;
+    --color-sauge: #1a2a1e;
+    --color-encre: #f1f3ea;
+    --color-gris: #b9c2b3;
+    --color-ligne: #344236;
+    --color-champ: #7d8c7e;
+    --color-lien: #a9d08a;
+    --color-accent: #f0a273;
+    --color-erreur: #ff9c85;
+  }
+}
+
+/* aria-page: = variante maison, active sur le lien de la page affichée */
+@custom-variant aria-page (&[aria-current="page"]);
+
+/* petit-choisi: et grand-choisi: = actives selon le bouton radio coché dans la page */
+@custom-variant petit-choisi (:root:has(#choix-petit:checked) &);
+@custom-variant grand-choisi (:root:has(#choix-grand:checked) &);
+
+/* ==========================================================
+   3. LES RÉGLAGES DE BASE des balises HTML
+   ========================================================== */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-fond);
+    color: var(--color-encre);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  button,
+  summary,
+  label {
+    cursor: pointer;
+  }
+  /* Contour visible quand on navigue au clavier */
+  :focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+  /* Pas d'animation si la personne l'a demandé dans son système */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      scroll-behavior: auto;
+      transition: none;
+    }
+  }
+}
+
+/* ==========================================================
+   4. LES COMPOSANTS répétés partout : boutons et champs.
+   C'est le seul endroit où on utilise @apply.
+   ========================================================== */
+@layer components {
+  .btn {
+    @apply inline-block rounded-full border-2 border-transparent px-6 py-3 text-center font-semibold transition-colors;
+  }
+  .btn-citron {
+    @apply bg-citron text-noir hover:bg-citron-vif;
+  }
+  .btn-foret {
+    @apply bg-foret text-creme hover:bg-nuit;
+  }
+  .btn-contour {
+    @apply border-lien text-lien hover:bg-sauge;
+  }
+  /* user-invalid = mal rempli, mais seulement après la saisie */
+  .champ {
+    @apply mt-2 w-full rounded-champ border border-champ bg-carte px-4 py-3 user-invalid:border-erreur;
+  }
+}
