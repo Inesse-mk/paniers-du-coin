@@ -1,0 +1,158 @@
+---
+layout: base.html
+permalink: adhesion.html
+titre: Devenir adhérent
+description: "Inscrivez-vous à l'AMAP Les Paniers du Coin : choisissez votre panier et vos options en trois minutes."
+---
+
+<section class="relative overflow-hidden bg-nuit py-12 text-creme">
+  {% include "roue.html" %}
+  <div class="relative mx-auto max-w-site px-6">
+    <h1 class="text-page">
+      Rejoignez
+      <span class="text-citron">l'AMAP.</span>
+    </h1>
+    <p class="mt-4 text-intro text-brume">
+      Trois minutes pour remplir ce formulaire. On vous recontacte avant la prochaine distribution.
+    </p>
+  </div>
+</section>
+
+<div class="mx-auto grid max-w-site items-start gap-10 px-6 py-12 lg:grid-cols-3">
+  <!-- Remplacez VOTRE_ID par votre identifiant Formspree -->
+  <form
+    action="https://formspree.io/f/VOTRE_ID"
+    method="post"
+    class="flex flex-col gap-12 lg:col-span-2"
+  >
+    <p class="text-gris">Les champs marqués d'un * sont obligatoires.</p>
+
+    <fieldset>
+      <legend class="font-titre text-bloc font-bold">1. Vos coordonnées</legend>
+      <div class="mt-5 grid gap-6 sm:grid-cols-2">
+        <!-- peer + peer-user-invalid : le message apparaît si le champ juste avant est mal rempli -->
+        <div>
+          <label for="prenom" class="font-semibold">Prénom *</label>
+          <input
+            id="prenom"
+            name="prenom"
+            type="text"
+            autocomplete="given-name"
+            required
+            class="champ peer"
+          />
+          <p class="mt-2 hidden font-semibold text-erreur peer-user-invalid:block">
+            Indiquez votre prénom.
+          </p>
+        </div>
+        <div>
+          <label for="nom" class="font-semibold">Nom *</label>
+          <input
+            id="nom"
+            name="nom"
+            type="text"
+            autocomplete="family-name"
+            required
+            class="champ peer"
+          />
+          <p class="mt-2 hidden font-semibold text-erreur peer-user-invalid:block">
+            Indiquez votre nom.
+          </p>
+        </div>
+        <div>
+          <label for="email" class="font-semibold">E-mail *</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+            title="Format attendu : nom@domaine.fr"
+            required
+            class="champ peer"
+          />
+          <p class="mt-2 hidden font-semibold text-erreur peer-user-invalid:block">
+            Format attendu : nom@domaine.fr
+          </p>
+        </div>
+        <div>
+          <label for="telephone" class="font-semibold">Téléphone</label>
+          <input
+            id="telephone"
+            name="telephone"
+            type="tel"
+            autocomplete="tel"
+            aria-describedby="aide-telephone"
+            class="champ"
+          />
+          <p id="aide-telephone" class="mt-2 text-petit text-gris">
+            Pour vous prévenir en cas d'imprévu le jeudi.
+          </p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="font-titre text-bloc font-bold">2. Votre panier *</legend>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {% for f in formules %}
+        <label
+          class="flex items-start gap-3 rounded-carte border-2 border-champ bg-carte p-5 has-checked:border-lien has-checked:bg-sauge"
+        >
+          <input
+            type="radio"
+            name="formule"
+            value="{{ f.id }}"
+            required
+            class="mt-1 size-5 accent-foret"
+          />
+          <span>
+            <strong class="block font-titre text-titre">{{ f.nom }}</strong>
+            <span class="block text-gris">{{ f.texte }}</span>
+            <strong>[PRIX] € / distribution</strong>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset id="options">
+      <legend class="font-titre text-bloc font-bold">3. Options</legend>
+      <div class="mt-5 flex flex-wrap gap-3">
+        {% for option in ["Œufs", "Pain", "Fromage de chèvre", "Miel", "Colis de viande"] %}
+        <label class="flex items-center gap-3 rounded-full border border-champ bg-carte px-5 py-3">
+          <input type="checkbox" name="options" value="{{ option }}" class="size-5 accent-foret" />
+          {{ option }}
+        </label>
+        {% endfor %}
+      </div>
+      <div class="mt-6">
+        <label for="eviter" class="font-semibold">Légumes à éviter</label>
+        <input id="eviter" name="eviter" type="text" aria-describedby="aide-eviter" class="champ" />
+        <p id="aide-eviter" class="mt-2 text-petit text-gris">
+          Facultatif. On remplace quand c'est possible.
+        </p>
+      </div>
+    </fieldset>
+
+    <div>
+      <label class="flex items-start gap-3">
+        <input type="checkbox" name="charte" required class="mt-1 size-5 shrink-0 accent-foret" />
+        J'ai lu la charte de l'AMAP et je m'engage pour une saison de 6 mois. *
+      </label>
+      <button type="submit" class="btn btn-citron mt-6">Envoyer mon inscription</button>
+    </div>
+  </form>
+
+  <aside class="rounded-carte bg-nuit p-7 text-creme">
+    <h2 class="text-bloc">Et ensuite ?</h2>
+    <ol class="mt-5 flex list-decimal flex-col gap-3 pl-5">
+      <li>Un bénévole vous appelle pour valider votre formule.</li>
+      <li>Vous signez vos contrats avec les producteurs.</li>
+      <li>Premier panier le jeudi suivant, de 18 h à 20 h.</li>
+    </ol>
+    <p class="mt-6 border-t border-foret pt-4 text-brume">
+      Une question ? Passez nous voir un jeudi soir à [ADRESSE].
+    </p>
+  </aside>
+</div>

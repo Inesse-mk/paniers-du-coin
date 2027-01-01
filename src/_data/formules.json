@@ -1,0 +1,4 @@
+[
+  { "id": "petit", "nom": "Petit panier", "texte": "1 à 2 personnes · 4 à 6 légumes" },
+  { "id": "grand", "nom": "Grand panier", "texte": "3 à 5 personnes · 7 à 9 légumes" }
+]
