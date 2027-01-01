@@ -1,0 +1,20 @@
+{
+  "name": "paniers-du-coin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:html\" \"npm:dev:css\"",
+    "dev:html": "eleventy --serve",
+    "dev:css": "tailwindcss -i src/css/main.css -o dist/css/main.css --watch=always",
+    "build": "eleventy && tailwindcss -i src/css/main.css -o dist/css/main.css --minify",
+    "format": "prettier --write src"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

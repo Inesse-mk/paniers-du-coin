@@ -1,0 +1,8 @@
+{
+  "printWidth": 100,
+  "plugins": [
+    "prettier-plugin-tailwindcss"
+  ],
+  "tailwindStylesheet": "./src/css/main.css",
+  "htmlWhitespaceSensitivity": "ignore"
+}
