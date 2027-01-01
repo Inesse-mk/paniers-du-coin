@@ -38,6 +38,7 @@
   --color-lien: #2d5c38;
   --color-accent: #a5501e;
   --color-erreur: #a8321a;
+  --color-focus: var(--color-terre);
 
   /* Polices */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -88,6 +89,7 @@
     --color-lien: #a9d08a;
     --color-accent: #f0a273;
     --color-erreur: #ff9c85;
+    --color-focus: var(--color-citron);
   }
 }
 
@@ -138,8 +140,14 @@
   }
   /* Contour visible quand on navigue au clavier */
   :focus-visible {
-    outline: 3px solid var(--color-orange);
+    outline: 3px solid var(--color-focus);
     outline-offset: 2px;
+  }
+  /* Blocs toujours foncés : le contour y est citron, même en thème clair */
+  .bg-nuit,
+  .bg-foret,
+  .bg-noir {
+    --color-focus: var(--color-citron);
   }
   /* Pas d'animation si la personne l'a demandé dans son système */
   @media (prefers-reduced-motion: reduce) {
