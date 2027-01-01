@@ -1,0 +1,6 @@
+[
+  { "texte": "Accueil", "url": "index.html" },
+  { "texte": "Agenda", "url": "agenda.html" },
+  { "texte": "Nos paniers", "url": "index.html#paniers" },
+  { "texte": "Producteurs", "url": "index.html#producteurs" }
+]

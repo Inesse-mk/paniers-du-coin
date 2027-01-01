@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ titre }} · Les Paniers du Coin</title>
+    <meta name="description" content="{{ description }}" />
+    <link rel="icon" href="images/dessin-petit.svg" />
+    <link rel="stylesheet" href="css/main.css" />
+    <script src="js/theme.js"></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    {% include "entete.html" %}
+    <main id="contenu">{{ content | safe }}</main>
+    {% include "pied.html" %}
+  </body>
+</html>

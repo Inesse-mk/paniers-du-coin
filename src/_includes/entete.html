@@ -1,0 +1,78 @@
+<a href="#contenu" class="sr-only bg-citron p-3 text-noir focus:not-sr-only">Aller au contenu</a>
+
+<header class="print:hidden">
+  <div class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-4 px-6 py-4">
+    <a href="index.html" class="flex items-center gap-3 font-titre text-titre font-bold">
+      <svg
+        aria-hidden="true"
+        class="size-8 text-lien"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      >
+        <path d="M2.5 10h19l-2 10.5h-15z" />
+        <path d="M7.5 10a4.5 6 0 0 1 9 0" />
+      </svg>
+      Les Paniers du Coin
+    </a>
+
+    <button
+      id="bouton-menu"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="menu"
+      class="rounded-full border border-champ bg-carte p-3 lg:hidden"
+    >
+      <svg
+        aria-hidden="true"
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <!-- hidden = caché sur mobile, lg:flex = toujours visible sur ordinateur -->
+    <div id="menu" class="hidden w-full items-center gap-6 lg:flex lg:w-auto">
+      <nav aria-label="Navigation principale" class="flex flex-col gap-x-6 font-medium lg:flex-row">
+        {% for lien in menu %}
+        <a
+          href="{{ lien.url }}"
+          aria-current="{{ 'page' if lien.texte == rubrique else 'false' }}"
+          class="border-b-2 border-transparent py-2 hover:border-lien aria-page:border-lien"
+        >
+          {{ lien.texte }}
+        </a>
+        {% endfor %}
+      </nav>
+      <div class="flex items-center gap-3 py-4 lg:py-0">
+        <button
+          id="bouton-theme"
+          type="button"
+          aria-label="Thème sombre"
+          aria-pressed="false"
+          class="rounded-full border border-champ bg-carte p-3"
+        >
+          <svg
+            aria-hidden="true"
+            class="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          >
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />
+          </svg>
+        </button>
+        <a href="adhesion.html" class="btn btn-foret">Devenir adhérent</a>
+      </div>
+    </div>
+  </div>
+</header>
