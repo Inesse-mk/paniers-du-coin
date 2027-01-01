@@ -1,0 +1,39 @@
+---
+layout: base.html
+permalink: agenda.html
+rubrique: Agenda
+titre: Agenda
+description: "Distributions, visites de ferme et ateliers : tous les rendez-vous de l'AMAP Les Paniers du Coin."
+---
+
+<section class="relative overflow-hidden bg-nuit py-12 text-creme">
+  {% include "roue.html" %}
+  <div class="relative mx-auto max-w-site px-6">
+    <h1 class="text-page">
+      La saison,
+      <span class="text-citron">jeudi après jeudi.</span>
+    </h1>
+    <p class="mt-4 text-intro text-brume">
+      Distributions, visites de ferme et ateliers : tous les rendez-vous de l'AMAP.
+    </p>
+  </div>
+</section>
+
+<div class="mx-auto max-w-site px-6 py-12">
+  <section
+    aria-labelledby="prochaine"
+    class="flex flex-wrap items-center justify-between gap-4 rounded-carte bg-terre p-7 font-semibold text-creme"
+  >
+    <div>
+      <h2 id="prochaine" class="text-corps">Prochaine distribution</h2>
+      <p class="font-titre text-bloc font-bold">Jeudi 8 janvier · 18 h – 20 h</p>
+    </div>
+    <p>Halle du marché, [ADRESSE]</p>
+  </section>
+
+  <!-- Une carte par événement de _data/evenements.json -->
+  <h2 class="mt-12 text-section">Tous les rendez-vous</h2>
+  <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {% for e in evenements %} {% include "carte-evenement.html" %} {% endfor %}
+  </div>
+</div>

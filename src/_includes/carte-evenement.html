@@ -1,0 +1,26 @@
+<!-- @container : la carte regarde SA largeur, pas celle de l'écran.
+     Au-delà de 32rem (@lg), la photo passe à gauche du texte. -->
+<article class="@container overflow-hidden rounded-carte border border-ligne bg-carte">
+  <div class="flex flex-col @lg:flex-row">
+    <img
+      src="images/{{ e.image }}"
+      alt="{{ e.alt }}"
+      width="568"
+      height="259"
+      loading="lazy"
+      class="h-52 w-full object-cover @lg:w-1/2"
+    />
+    <div class="p-5">
+      <p class="text-petit font-semibold text-accent">{{ e.type }}</p>
+      <h3 class="mt-2 text-titre">{{ e.titre }}</h3>
+      <p class="mt-2 text-gris">{{ e.date }} · {{ e.horaires }}</p>
+      <a
+        href="evenement-{{ e.id }}.html"
+        class="mt-2 inline-block py-1 font-semibold text-lien underline"
+      >
+        Voir la fiche
+        <span class="sr-only">: {{ e.titre }}</span>
+      </a>
+    </div>
+  </div>
+</article>

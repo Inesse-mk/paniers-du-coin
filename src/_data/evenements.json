@@ -1,0 +1,118 @@
+[
+  {
+    "id": "distribution",
+    "type": "Distribution",
+    "titre": "Distribution des paniers",
+    "date": "Jeudi [DATE]",
+    "horaires": "18 h – 20 h",
+    "lieu": "Halle du marché, [ADRESSE]",
+    "image": "caisse.jpg",
+    "alt": "Caisse de légumes frais portée à bout de bras",
+    "resume": "Venez récupérer votre panier de la semaine."
+  },
+  {
+    "id": "visite-ferme",
+    "type": "Visite",
+    "accueil": true,
+    "titre": "Visite de la ferme maraîchère",
+    "date": "Samedi [DATE]",
+    "horaires": "10 h – 12 h 30",
+    "lieu": "Ferme [NOM], [COMMUNE]",
+    "image": "visite.jpg",
+    "grandeImage": "serres.jpg",
+    "alt": "La ferme et ses serres",
+    "resume": "Découvrez où poussent les légumes de vos paniers.",
+    "description": "Notre maraîcher vous ouvre les portes de sa ferme pour une matinée au milieu des cultures. L'occasion de voir où poussent les légumes de vos paniers et de poser toutes vos questions.",
+    "programme": [
+      {
+        "heure": "10 h",
+        "texte": "Accueil café et présentation de la ferme"
+      },
+      {
+        "heure": "10 h 30",
+        "texte": "Tour des serres et des parcelles"
+      },
+      {
+        "heure": "11 h 30",
+        "texte": "Atelier semis : chacun repart avec ses plants"
+      },
+      {
+        "heure": "12 h 15",
+        "texte": "Dégustation des produits de saison"
+      }
+    ],
+    "prevoir": [
+      "Bottes ou chaussures de marche",
+      "Un sac pour rapporter vos plants",
+      "Covoiturage organisé depuis le lieu de distribution"
+    ],
+    "infos": [
+      {
+        "nom": "Tarif",
+        "valeur": "Gratuit pour les adhérents"
+      },
+      {
+        "nom": "Places",
+        "valeur": "[X] places restantes"
+      },
+      {
+        "nom": "Public",
+        "valeur": "Familles bienvenues"
+      },
+      {
+        "nom": "Accès",
+        "valeur": "Parking sur place"
+      }
+    ],
+    "hote": {
+      "nom": "[PRÉNOM], maraîcher",
+      "image": "maraicher.jpg"
+    }
+  },
+  {
+    "id": "atelier-cuisine",
+    "type": "Atelier",
+    "accueil": true,
+    "titre": "Atelier cuisine de saison",
+    "date": "Jeudi [DATE]",
+    "horaires": "18 h",
+    "lieu": "[LIEU]",
+    "image": "atelier.jpg",
+    "alt": "Mains découpant des légumes sur une planche",
+    "resume": "Que faire des courges et des choux ? Recettes partagées."
+  },
+  {
+    "id": "marche-options",
+    "type": "Distribution",
+    "titre": "Distribution + marché des options",
+    "date": "Jeudi [DATE]",
+    "horaires": "18 h – 20 h",
+    "lieu": "Halle du marché, [ADRESSE]",
+    "image": "hero.jpg",
+    "alt": "Panier en osier rempli de légumes",
+    "resume": "Récupérez votre panier et découvrez les options : œufs, pain, fromage de chèvre, miel et colis de viande."
+  },
+  {
+    "id": "apiculteur",
+    "type": "Visite",
+    "titre": "Rencontre chez l'apiculteur",
+    "date": "Samedi [DATE]",
+    "horaires": "14 h",
+    "lieu": "[LIEU]",
+    "image": "miel.jpg",
+    "alt": "Pot de miel et cuillère en bois",
+    "resume": "Rencontrez l'apiculteur qui produit le miel de l'AMAP."
+  },
+  {
+    "id": "assemblee",
+    "type": "Atelier",
+    "accueil": true,
+    "titre": "Assemblée de début de saison",
+    "date": "Jeudi [DATE]",
+    "horaires": "19 h",
+    "lieu": "[LIEU]",
+    "image": "groupe.jpg",
+    "alt": "Adhérents réunis devant les cultures",
+    "resume": "Rencontre avec les producteurs et renouvellement des contrats."
+  }
+]
