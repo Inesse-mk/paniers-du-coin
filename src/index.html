@@ -1,0 +1,299 @@
+---
+layout: base.html
+rubrique: Accueil
+titre: AMAP de quartier
+description: "L'AMAP qui relie les familles du quartier aux fermes d'à côté : un panier de légumes de saison chaque jeudi."
+---
+
+<!-- Hero -->
+<section class="bg-nuit text-creme">
+  <div class="mx-auto grid max-w-site items-center gap-10 px-6 py-12 lg:grid-cols-2">
+    <div>
+      <p class="font-semibold text-citron">Récolté mercredi, dans votre cabas jeudi</p>
+      <h1 class="mt-5 text-geant">
+        Moins de kilomètres,
+        <span class="text-citron">plus de saveurs.</span>
+      </h1>
+      <p class="mt-6 text-intro text-brume">
+        L'AMAP qui relie les familles du quartier aux fermes d'à côté. Un panier par semaine, des
+        producteurs qu'on connaît par leur prénom.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <a href="adhesion.html" class="btn btn-citron">Réserver mon panier</a>
+        <a href="#fonctionnement" class="py-2 font-semibold underline hover:text-citron">
+          Comment ça marche ?
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <img
+        src="images/hero.jpg"
+        alt="Panier en osier rempli de carottes, radis, salade, courgette et chou rouge"
+        width="1380"
+        height="871"
+        fetchpriority="high"
+        class="h-140 w-full rounded-carte object-cover"
+      />
+      <p
+        class="absolute top-4 right-4 flex size-28 rotate-6 flex-col items-center justify-center rounded-full bg-orange text-petit font-semibold text-noir"
+      >
+        chaque
+        <span class="font-titre text-titre font-bold">jeudi</span>
+        18 h – 20 h
+      </p>
+      <!-- Fiche du petit panier, remplie avec _data/panier.json -->
+      <a
+        href="#paniers"
+        class="absolute bottom-6 left-2 block w-64 -rotate-2 rounded-carte bg-creme p-5 text-noir shadow-fiche sm:left-4 sm:w-72 lg:-left-8"
+      >
+        <span class="text-petit font-semibold text-terre">Le petit panier cette semaine</span>
+        <strong class="block font-titre text-titre">Panier du jeudi {{ panier.date }}</strong>
+        <span class="mt-3 block">
+          {% for p in panier.produits %} {% if p.petit %}
+          <span class="flex justify-between border-t border-brume py-1.5">
+            <span>{{ p.nom }}</span>
+            <span>{{ p.petit }}</span>
+          </span>
+          {% endif %} {% endfor %}
+        </span>
+        <span class="mt-2 block font-semibold text-foret underline">Voir tout le panier</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Chiffres -->
+<section aria-label="L'AMAP en chiffres" class="bg-terre text-creme">
+  <div
+    class="mx-auto grid max-w-site grid-cols-2 gap-6 px-6 py-8 text-center font-semibold lg:grid-cols-4"
+  >
+    {% for c in accueil.chiffres %}
+    <p>
+      <span class="block font-titre text-chiffre leading-tight font-bold">{{ c.nombre }}</span>
+      {{ c.texte }}
+    </p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Fonctionnement -->
+<section id="fonctionnement" class="bg-carte py-section">
+  <div class="mx-auto max-w-site px-6">
+    <h2 class="text-section">Comment ça marche ?</h2>
+    <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {% for etape in accueil.etapes %}
+      <li>
+        <span
+          class="flex size-10 items-center justify-center rounded-full bg-foret font-bold text-creme"
+        >
+          {{ loop.index }}
+        </span>
+        <h3 class="mt-3 text-titre">{{ etape.titre }}</h3>
+        <p class="mt-1 text-gris">{{ etape.texte }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- Panier de la semaine : les données sont dans _data/panier.json -->
+<section id="paniers" class="bg-sable py-section">
+  <div class="mx-auto max-w-site px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 class="text-section">Cette semaine dans le panier</h2>
+        <p class="mt-3 text-gris">
+          À récupérer jeudi {{ panier.date }}, de {{ panier.horaires }}. Le contenu change chaque
+          semaine selon la récolte.
+        </p>
+      </div>
+      <!-- Deux boutons radio : petit-choisi: et grand-choisi: (main.css) affichent la bonne liste, sans JavaScript -->
+      <fieldset class="flex rounded-full bg-carte p-1 font-semibold">
+        <legend class="sr-only">Taille du panier</legend>
+        <label
+          class="rounded-full px-5 py-2 has-checked:bg-foret has-checked:text-creme has-focus-visible:outline-3"
+        >
+          <input type="radio" name="taille" id="choix-petit" class="sr-only" checked />
+          Petit panier
+        </label>
+        <label
+          class="rounded-full px-5 py-2 has-checked:bg-foret has-checked:text-creme has-focus-visible:outline-3"
+        >
+          <input type="radio" name="taille" id="choix-grand" class="sr-only" />
+          Grand panier
+        </label>
+      </fieldset>
+    </div>
+
+    {% for taille in ["petit", "grand"] %}
+    <div class="{{ 'petit-choisi:block' if taille == 'petit' else 'grand-choisi:block' }} hidden">
+      <div class="mt-8 grid gap-5 lg:grid-cols-3">
+        <img
+          src="images/panier-{{ taille }}.jpg"
+          alt="Le {{ taille }} panier garni de légumes"
+          width="542"
+          height="523"
+          loading="lazy"
+          class="h-100 w-full rounded-carte object-cover"
+        />
+        <div class="@container lg:col-span-2">
+          <ul class="{{ '@xl:grid-cols-4' if taille == 'grand' }} grid h-full grid-cols-2 gap-3">
+            {% for p in panier.produits %} {% if p[taille] %}
+            <li
+              class="flex flex-col items-center justify-center rounded-carte bg-carte p-4 text-center"
+            >
+              <img src="images/legumes/{{ p.image }}.svg" alt="" width="76" height="76" />
+              <strong class="mt-2 font-titre">{{ p.nom }}</strong>
+              <span class="text-gris">{{ p[taille] }}</span>
+            </li>
+            {% endif %} {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <p class="mt-5">
+      <strong>Un légume ne vous plaît pas ?</strong>
+      Échangez-le le jeudi dans la caisse d'échange.
+    </p>
+    <p class="text-gris">
+      Ferme {{ panier.ferme }} · à {{ panier.distance }} · contenu donné en exemple
+    </p>
+  </div>
+</section>
+
+<!-- Formules -->
+<section class="py-section">
+  <div class="mx-auto max-w-site px-6">
+    <h2 class="text-section">Nos formules de paniers</h2>
+    <p class="mt-3 text-gris">Engagement par saison de 6 mois, paiement direct aux producteurs.</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <article class="flex flex-col rounded-carte border border-ligne bg-carte p-7">
+        <h3 class="text-bloc">Petit panier</h3>
+        <p class="mt-3 text-gris">1 à 2 personnes · 4 à 6 légumes de saison</p>
+        <p class="mt-3 text-gris">
+          <strong class="font-titre text-bloc text-encre">[PRIX] €</strong>
+          / distribution
+        </p>
+        <img
+          src="images/dessin-petit.svg"
+          alt=""
+          width="92"
+          height="88"
+          class="mt-auto mb-4 self-end"
+        />
+        <a href="adhesion.html" class="btn btn-contour">Choisir le petit panier</a>
+      </article>
+      <article class="flex flex-col rounded-carte bg-foret p-7 text-creme">
+        <p class="text-petit font-semibold text-citron">Le plus choisi</p>
+        <h3 class="text-bloc">Grand panier</h3>
+        <p class="mt-3">3 à 5 personnes · 7 à 9 légumes de saison</p>
+        <p class="mt-3">
+          <strong class="font-titre text-bloc">[PRIX] €</strong>
+          / distribution
+        </p>
+        <img
+          src="images/dessin-grand.svg"
+          alt=""
+          width="124"
+          height="98"
+          class="mt-auto mb-4 self-end"
+        />
+        <a href="adhesion.html" class="btn btn-citron">Choisir le grand panier</a>
+      </article>
+      <article class="flex flex-col rounded-carte border border-ligne bg-carte p-7">
+        <h3 class="text-bloc">Options</h3>
+        <p class="mt-3 text-gris">À ajouter à votre panier légumes</p>
+        <ul class="mt-3 list-disc pl-5">
+          <li>Œufs</li>
+          <li>Pain</li>
+          <li>Fromage de chèvre</li>
+          <li>Miel</li>
+          <li>Colis de viande (mensuel)</li>
+        </ul>
+        <img
+          src="images/dessin-options.svg"
+          alt=""
+          width="104"
+          height="82"
+          class="mt-auto mb-4 self-end"
+        />
+        <a href="adhesion.html#options" class="btn btn-contour">Voir les options</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Producteurs -->
+<section id="producteurs" class="bg-sauge py-section">
+  <div class="mx-auto max-w-site px-6">
+    <h2 class="text-section">Ils nourrissent le quartier</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for p in accueil.producteurs %}
+      <article class="overflow-hidden rounded-carte bg-fond">
+        <img
+          src="images/{{ p.image }}"
+          alt="{{ p.alt }}"
+          width="426"
+          height="420"
+          loading="lazy"
+          class="h-72 w-full object-cover object-top"
+        />
+        <div class="p-5">
+          <p class="text-petit font-semibold text-accent">{{ p.metier }}</p>
+          <h3 class="text-titre">{{ p.nom }}</h3>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Avis -->
+<section class="py-section">
+  <div class="mx-auto max-w-site px-6">
+    <h2 class="text-section">Ils en parlent mieux que nous</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for a in accueil.avis %}
+      <figure class="rounded-carte bg-nuit p-7 text-creme">
+        <blockquote class="font-titre text-titre font-semibold">« {{ a.texte }} »</blockquote>
+        <figcaption class="mt-3 text-brume">
+          <strong>{{ a.nom }}</strong>
+          · {{ a.depuis }}
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Temps forts : les événements qui ont "accueil": true -->
+<section class="bg-sable py-section">
+  <div class="mx-auto max-w-site px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-section">Temps forts</h2>
+      <a href="agenda.html" class="py-2 font-semibold text-lien underline">Tout l'agenda</a>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {% for e in evenements %} {% if e.accueil %} {% include "carte-evenement.html" %} {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Questions fréquentes -->
+<section class="py-section">
+  <div class="mx-auto max-w-texte px-6">
+    <h2 class="text-section">Questions fréquentes</h2>
+    <div class="mt-8 flex flex-col gap-3">
+      {% for q in accueil.faq %}
+      <details class="rounded-carte border border-ligne bg-carte p-5">
+        <summary class="font-semibold">{{ q.question }}</summary>
+        <p class="mt-3 text-gris">{{ q.reponse }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

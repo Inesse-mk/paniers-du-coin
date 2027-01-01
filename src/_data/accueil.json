@@ -1,0 +1,93 @@
+{
+  "chiffres": [
+    {
+      "nombre": "120",
+      "texte": "familles adhérentes"
+    },
+    {
+      "nombre": "8",
+      "texte": "producteurs partenaires"
+    },
+    {
+      "nombre": "25 km",
+      "texte": "distance maximale"
+    },
+    {
+      "nombre": "48",
+      "texte": "distributions par an"
+    }
+  ],
+  "etapes": [
+    {
+      "titre": "Je m'inscris",
+      "texte": "Je remplis le formulaire d'adhésion en ligne."
+    },
+    {
+      "titre": "Je m'engage",
+      "texte": "Je choisis ma formule pour une saison de 6 mois."
+    },
+    {
+      "titre": "Je récupère",
+      "texte": "Mon panier m'attend chaque jeudi soir."
+    },
+    {
+      "titre": "Je participe",
+      "texte": "Je tiens une permanence de distribution par saison."
+    }
+  ],
+  "producteurs": [
+    {
+      "nom": "Julien, Ferme des Saules",
+      "metier": "Maraîchage · 12 km",
+      "image": "maraicher.jpg",
+      "alt": "Julien, maraîcher, devant ses champs"
+    },
+    {
+      "nom": "Nadia, Fournil du Moulin",
+      "metier": "Pain au levain · 6 km",
+      "image": "boulangere.jpg",
+      "alt": "Nadia, boulangère, dans son fournil"
+    },
+    {
+      "nom": "Marc, Ruchers du Coteau",
+      "metier": "Miel · 18 km",
+      "image": "apiculteur.jpg",
+      "alt": "Marc, apiculteur, devant un verger"
+    }
+  ],
+  "avis": [
+    {
+      "texte": "Mes enfants savent enfin à quoi ressemble un vrai poireau. Et ils le mangent.",
+      "nom": "Claire",
+      "depuis": "adhérente depuis 2023"
+    },
+    {
+      "texte": "Le jeudi soir est devenu notre rendez-vous de quartier.",
+      "nom": "Karim",
+      "depuis": "adhérent depuis 2021"
+    },
+    {
+      "texte": "Je cuisine des légumes que je n'aurais jamais achetés.",
+      "nom": "Sophie",
+      "depuis": "adhérente depuis 2024"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Que se passe-t-il si je pars en vacances ?",
+      "reponse": "Prévenez l'AMAP : un voisin ou le panier solidaire récupère votre part."
+    },
+    {
+      "question": "Puis-je payer en plusieurs fois ?",
+      "reponse": "Oui, en 1, 3 ou 6 chèques encaissés chaque mois."
+    },
+    {
+      "question": "Qu'est-ce qu'une permanence ?",
+      "reponse": "Deux heures par saison pour aider à la distribution."
+    },
+    {
+      "question": "Et si je n'aime pas un légume ?",
+      "reponse": "Échangez-le le jeudi dans la caisse d'échange, ou signalez-le dans le formulaire d'adhésion : on remplace quand c'est possible."
+    }
+  ]
+}

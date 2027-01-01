@@ -1,0 +1,56 @@
+{
+  "date": "[DATE]",
+  "horaires": "18 h à 20 h",
+  "ferme": "[NOM]",
+  "distance": "[X] km",
+  "produits": [
+    {
+      "nom": "Potimarron",
+      "image": "potimarron",
+      "petit": "1 pièce",
+      "grand": "2 pièces"
+    },
+    {
+      "nom": "Poireaux",
+      "image": "poireaux",
+      "petit": "3 bottes",
+      "grand": "4 bottes"
+    },
+    {
+      "nom": "Carottes nouvelles",
+      "image": "carottes",
+      "petit": "1 kg",
+      "grand": "2 kg"
+    },
+    {
+      "nom": "Mâche",
+      "image": "mache",
+      "petit": "200 g",
+      "grand": "300 g"
+    },
+    {
+      "nom": "Betteraves",
+      "image": "betteraves",
+      "petit": "",
+      "grand": "1 kg"
+    },
+    {
+      "nom": "Chou rouge",
+      "image": "chou",
+      "petit": "",
+      "grand": "1 pièce"
+    },
+    {
+      "nom": "Pommes de terre",
+      "image": "pommes",
+      "petit": "",
+      "grand": "2 kg"
+    },
+    {
+      "nom": "Navets",
+      "image": "navets",
+      "petit": "",
+      "grand": "500 g"
+    }
+  ]
+}
