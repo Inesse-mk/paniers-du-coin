@@ -3,9 +3,9 @@
     "id": "distribution",
     "type": "Distribution",
     "titre": "Distribution des paniers",
-    "date": "Jeudi [DATE]",
+    "date": "Jeudi 7 janvier",
     "horaires": "18 h – 20 h",
-    "lieu": "Halle du marché, [ADRESSE]",
+    "lieu": "Halle du marché, place des Tilleuls, Valbois-sur-Lune",
     "image": "caisse.jpg",
     "alt": "Caisse de légumes frais portée à bout de bras",
     "resume": "Venez récupérer votre panier de la semaine."
@@ -15,9 +15,9 @@
     "type": "Visite",
     "accueil": true,
     "titre": "Visite de la ferme maraîchère",
-    "date": "Samedi [DATE]",
+    "date": "Samedi 16 janvier",
     "horaires": "10 h – 12 h 30",
-    "lieu": "Ferme [NOM], [COMMUNE]",
+    "lieu": "Ferme des Saules, Saint-Aubin-des-Saules",
     "image": "visite.jpg",
     "grandeImage": "serres.jpg",
     "alt": "La ferme et ses serres",
@@ -53,7 +53,7 @@
       },
       {
         "nom": "Places",
-        "valeur": "[X] places restantes"
+        "valeur": "12 places restantes"
       },
       {
         "nom": "Public",
@@ -65,7 +65,7 @@
       }
     ],
     "hote": {
-      "nom": "[PRÉNOM], maraîcher",
+      "nom": "Julien, maraîcher",
       "image": "maraicher.jpg"
     }
   },
@@ -74,9 +74,9 @@
     "type": "Atelier",
     "accueil": true,
     "titre": "Atelier cuisine de saison",
-    "date": "Jeudi [DATE]",
+    "date": "Jeudi 21 janvier",
     "horaires": "18 h",
-    "lieu": "[LIEU]",
+    "lieu": "Salle des fêtes, Valbois-sur-Lune",
     "image": "atelier.jpg",
     "alt": "Mains découpant des légumes sur une planche",
     "resume": "Que faire des courges et des choux ? Recettes partagées."
@@ -85,9 +85,9 @@
     "id": "marche-options",
     "type": "Distribution",
     "titre": "Distribution + marché des options",
-    "date": "Jeudi [DATE]",
+    "date": "Jeudi 28 janvier",
     "horaires": "18 h – 20 h",
-    "lieu": "Halle du marché, [ADRESSE]",
+    "lieu": "Halle du marché, place des Tilleuls, Valbois-sur-Lune",
     "image": "hero.jpg",
     "alt": "Panier en osier rempli de légumes",
     "resume": "Récupérez votre panier et découvrez les options : œufs, pain, fromage de chèvre, miel et colis de viande."
@@ -96,9 +96,9 @@
     "id": "apiculteur",
     "type": "Visite",
     "titre": "Rencontre chez l'apiculteur",
-    "date": "Samedi [DATE]",
+    "date": "Samedi 6 février",
     "horaires": "14 h",
-    "lieu": "[LIEU]",
+    "lieu": "Ruchers du Coteau, Montfleuri-le-Haut",
     "image": "miel.jpg",
     "alt": "Pot de miel et cuillère en bois",
     "resume": "Rencontrez l'apiculteur qui produit le miel de l'AMAP."
@@ -108,9 +108,9 @@
     "type": "Atelier",
     "accueil": true,
     "titre": "Assemblée de début de saison",
-    "date": "Jeudi [DATE]",
+    "date": "Jeudi 25 mars",
     "horaires": "19 h",
-    "lieu": "[LIEU]",
+    "lieu": "Salle des fêtes, Valbois-sur-Lune",
     "image": "groupe.jpg",
     "alt": "Adhérents réunis devant les cultures",
     "resume": "Rencontre avec les producteurs et renouvellement des contrats."
